@@ -1,3 +1,11 @@
+## 1.6.1
+
+* `LineChartController.selection` no longer throws when set before the
+  controller is bound to a rendered chart. Pending selections are buffered
+  and flushed the moment a chart mounts, so multiple controllers can
+  participate in cross-chart selection linking even when only one is
+  currently rendered.
+
 ## 1.6.0
 
 * add optional horizontal background bands with in-plot right-edge labels via

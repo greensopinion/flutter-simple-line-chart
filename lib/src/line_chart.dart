@@ -24,18 +24,34 @@ class LineChartController {
   List<QualifiedDataPoint> _previousSelection = [];
   SelectionModel? _selectionModel;
 
+  /// Selection set while the controller isn't yet bound to a rendered chart.
+  /// Flushed to [SelectionModel] the moment the chart mounts. Lets multiple
+  /// controllers (e.g. one per pollutant chart) share cross-chart selection
+  /// linking even when only one of them is currently rendered.
+  List<QualifiedDataPoint>? _pendingSelection;
+
   LineChartController({Function()? onSelectionChanged}) {
     this._onSelectionChanged = onSelectionChanged;
   }
 
-  List<QualifiedDataPoint> get selection => _selectionModel?.selection ?? [];
+  List<QualifiedDataPoint> get selection =>
+      _selectionModel?.selection ?? _pendingSelection ?? [];
   set selection(List<QualifiedDataPoint> newSelection) {
     final model = _selectionModel;
     if (model == null) {
-      throw Exception(
-          'Can\'t set selection before the component is initialized');
+      _pendingSelection = List.of(newSelection);
+      return;
     }
     model.selection = newSelection;
+  }
+
+  void _bindSelectionModel(SelectionModel model) {
+    _selectionModel = model;
+    final pending = _pendingSelection;
+    if (pending != null) {
+      _pendingSelection = null;
+      model.selection = pending;
+    }
   }
 
   void _selectionChanged(List<QualifiedDataPoint> selection) {
@@ -300,7 +316,7 @@ class _ChartAreaState extends State<_ChartArea> {
         create: (context) {
           _selectionModel = SelectionModel(widget.style, widget.data, size);
           _selectionModel?.addListener(_onSelectionChanged);
-          widget.controller._selectionModel = _selectionModel;
+          widget.controller._bindSelectionModel(_selectionModel!);
           return _selectionModel!;
         },
         builder: (context, child) {
