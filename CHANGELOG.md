@@ -1,3 +1,10 @@
+## 1.6.0
+
+* add optional horizontal background bands with in-plot right-edge labels via
+  `LineChartStyle.backgroundBands` and the new `HorizontalBand` class. Bands
+  render behind gridlines and datasets; labels render on top with a subtle
+  chip background so they remain readable when the data line crosses.
+
 ## 1.5.6
 
 * improve legend behaviour with empty datasets

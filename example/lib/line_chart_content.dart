@@ -25,8 +25,8 @@ class _LineChartContentState extends State<LineChartContent> {
           label: 'First', dataPoints: _createDataPoints(offsetInDegrees: 90)),
       Dataset(
           label: 'Second', dataPoints: _createDataPoints(offsetInDegrees: 0)),
-      Dataset(
-          label: 'Third', dataPoints: _createDataPoints(offsetInDegrees: 180))
+      // Dataset(
+      //     label: 'Third', dataPoints: _createDataPoints(offsetInDegrees: 180))
     ], rangeDatasets: [
       RangeDataset(
           label: 'Fourth',
@@ -45,13 +45,31 @@ class _LineChartContentState extends State<LineChartContent> {
   @override
   Widget build(BuildContext context) {
     final template = LineChartStyle.fromTheme(context);
-    final style = template.copyWithAxes(
-        topAxisStyle: template.topAxisStyle,
-        leftAxisStyle: template.leftAxisStyle?.copyWith(
-            labelIncrementMultiples: 100,
-            marginAbove: 10,
-            marginBelow: 10,
-            applyMarginBelow: (minY) => minY < 0.0));
+    final style = template
+        .copyWithAxes(
+            topAxisStyle: template.topAxisStyle,
+            leftAxisStyle: template.leftAxisStyle?.copyWith(
+                labelIncrementMultiples: 100,
+                marginAbove: 10,
+                marginBelow: 10,
+                applyMarginBelow: (minY) => minY < 0.0))
+        .copyWith(backgroundBands: const [
+      HorizontalBand(
+          yStart: 0,
+          yEnd: 33,
+          color: Color(0x334CAF50),
+          insetLabel: 'Low'),
+      HorizontalBand(
+          yStart: 66,
+          yEnd: 100,
+          color: Color(0x33F44336),
+          insetLabel: 'High',
+          showLabelChip: false,
+          textStyle: TextStyle(
+              color: Color(0xFFB71C1C),
+              fontSize: 14,
+              fontWeight: FontWeight.w600)),
+    ]);
     return Column(children: [
       Padding(
           padding: const EdgeInsets.only(top: 20),

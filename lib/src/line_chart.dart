@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import 'axis_labeller.dart';
 import 'legend.dart';
+import 'line_chart_background_bands.dart';
+import 'line_chart_band_labels.dart';
 import 'line_chart_data.dart';
 import 'line_chart_data_series.dart';
 import 'line_chart_grid.dart';
@@ -303,13 +305,15 @@ class _ChartAreaState extends State<_ChartArea> {
         },
         builder: (context, child) {
           _selectionModel?.size = size;
-          final children = [
+          final children = <Widget>[
+            LineChartBackgroundBands(style: widget.style, data: widget.data),
             LineChartGrid(
                 style:
                     widget.style.topAxisStyle ?? widget.style.bottomAxisStyle,
                 xLabeller: widget.xLabeller,
                 yLabeller: widget.yLabeller),
             LineChartDataSeries(style: widget.style, data: widget.data),
+            LineChartBandLabels(style: widget.style, data: widget.data),
             LineChartSelection(),
           ];
           if (_showSelectionLabel &&

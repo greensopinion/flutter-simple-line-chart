@@ -22,6 +22,11 @@ class LineChartStyle {
   /// the style of the selection highlight
   late final HighlightStyle? highlightStyle;
 
+  /// optional horizontal bands rendered behind gridlines and datasets.
+  /// Each band spans a y-value range on the [leftAxisStyle] and may carry
+  /// a label rendered inside the plot area at the right edge.
+  final List<HorizontalBand>? backgroundBands;
+
   LineChartStyle(
       {required this.legendStyle,
       required this.datasetStyles,
@@ -32,6 +37,7 @@ class LineChartStyle {
       this.rightAxisStyle,
       this.highlightStyle,
       this.selectionLabelStyle,
+      this.backgroundBands,
       this.animationDuration = const Duration(seconds: 1)});
 
   factory LineChartStyle.fromTheme(BuildContext context,
@@ -99,7 +105,8 @@ class LineChartStyle {
       AxisStyle? rightAxisStyle,
       SelectionLabelStyle? selectionLabelStyle,
       Duration? animationDuration,
-      HighlightStyle? highlightStyle}) {
+      HighlightStyle? highlightStyle,
+      List<HorizontalBand>? backgroundBands}) {
     return LineChartStyle(
         legendStyle: legendStyle ?? this.legendStyle,
         datasetStyles: datasetStyles ?? this.datasetStyles,
@@ -110,7 +117,8 @@ class LineChartStyle {
         rightAxisStyle: rightAxisStyle ?? this.rightAxisStyle,
         topAxisStyle: topAxisStyle ?? this.topAxisStyle,
         selectionLabelStyle: selectionLabelStyle ?? this.selectionLabelStyle,
-        highlightStyle: highlightStyle ?? this.highlightStyle);
+        highlightStyle: highlightStyle ?? this.highlightStyle,
+        backgroundBands: backgroundBands ?? this.backgroundBands);
   }
 
   /// Copies the style with the specified axes. Differs from [copyWith]
@@ -130,7 +138,8 @@ class LineChartStyle {
         rightAxisStyle: rightAxisStyle,
         topAxisStyle: topAxisStyle,
         selectionLabelStyle: selectionLabelStyle,
-        highlightStyle: highlightStyle);
+        highlightStyle: highlightStyle,
+        backgroundBands: backgroundBands);
   }
 
   LineChartStyle copyWithoutLegend() {
@@ -155,7 +164,8 @@ class LineChartStyle {
         rightAxisStyle: rightAxis ? null : rightAxisStyle,
         topAxisStyle: topAxis ? null : topAxisStyle,
         selectionLabelStyle: selectionLabel ? null : selectionLabelStyle,
-        highlightStyle: highlightStyle);
+        highlightStyle: highlightStyle,
+        backgroundBands: backgroundBands);
   }
 
   /// Copies the style with the indicated axis removed.
@@ -180,7 +190,8 @@ class LineChartStyle {
       rightAxisStyle,
       animationDuration,
       selectionLabelStyle,
-      highlightStyle);
+      highlightStyle,
+      backgroundBands == null ? null : Object.hashAll(backgroundBands!));
 
   @override
   bool operator ==(Object other) =>
@@ -194,7 +205,71 @@ class LineChartStyle {
       other.rightAxisStyle == rightAxisStyle &&
       other.selectionLabelStyle == selectionLabelStyle &&
       other.animationDuration == animationDuration &&
-      other.highlightStyle == highlightStyle;
+      other.highlightStyle == highlightStyle &&
+      _bandsEqual(other.backgroundBands, backgroundBands);
+}
+
+bool _bandsEqual(List<HorizontalBand>? a, List<HorizontalBand>? b) {
+  if (identical(a, b)) return true;
+  if (a == null || b == null) return false;
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
+/// A horizontal region of the plot that renders as a background band behind
+/// gridlines and datasets. Useful for showing threshold regions or category
+/// zones (e.g. AQI category bands) without dedicating axis label space.
+///
+/// [yStart] and [yEnd] are values on the left y-axis. The band extends from
+/// the minimum of the two values to the maximum, so ordering does not matter.
+/// An optional [insetLabel] is rendered inside the plot area near the right
+/// edge, letting the chart itself use the full available width instead of
+/// reserving a label column outside the plot.
+///
+/// [textStyle], when supplied, replaces the fallback style derived from
+/// the chart's axis text styles. When null, the label uses the left axis
+/// style (or right / top / bottom in that order) at reduced opacity so it
+/// recedes behind the data line.
+///
+/// [showLabelChip] controls whether the subtle chip behind the label is
+/// rendered. Turn it off when the band color is already high-contrast enough
+/// that a chip would visually compete with the label text.
+class HorizontalBand {
+  final double yStart;
+  final double yEnd;
+  final Color color;
+  final String? insetLabel;
+  final TextStyle? textStyle;
+  final bool showLabelChip;
+
+  const HorizontalBand({
+    required this.yStart,
+    required this.yEnd,
+    required this.color,
+    this.insetLabel,
+    this.textStyle,
+    this.showLabelChip = true,
+  });
+
+  double get yMin => yStart <= yEnd ? yStart : yEnd;
+  double get yMax => yStart <= yEnd ? yEnd : yStart;
+
+  @override
+  int get hashCode => Object.hash(
+      yStart, yEnd, color, insetLabel, textStyle, showLabelChip);
+
+  @override
+  bool operator ==(Object other) =>
+      other is HorizontalBand &&
+      other.yStart == yStart &&
+      other.yEnd == yEnd &&
+      other.color == color &&
+      other.insetLabel == insetLabel &&
+      other.textStyle == textStyle &&
+      other.showLabelChip == showLabelChip;
 }
 
 typedef LabelFunction = String Function(DataPoint);
