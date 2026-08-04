@@ -60,9 +60,15 @@ class AxisLabeller {
       } else if (axis == AxisDimension.X) {
         double minX = data.datasets.minX();
         double maxX = data.datasets.maxX();
-        double range = minX.difference(maxX);
         final labelPoints = <LabelPoint>[];
-        if (axisStyle.labelOnDatapoints) {
+        if (axisStyle.explicitTickValues != null) {
+          for (final tickValue in axisStyle.explicitTickValues!) {
+            if (tickValue < minX || tickValue > maxX) continue;
+            labelPoints.add(_createXaxisLabelPoint(
+                projection, DataPoint(x: tickValue, y: 0),
+                dataSet.axisDependency));
+          }
+        } else if (axisStyle.labelOnDatapoints) {
           final interval = (dataSet.dataPoints.length / labelCount).ceil();
           dataSet.dataPoints.asMap().forEach((index, point) {
             if (index % interval == 0) {
@@ -71,6 +77,7 @@ class AxisLabeller {
             }
           });
         } else {
+          double range = minX.difference(maxX);
           final interval = (range / labelCount).round();
           if (interval > 0) {
             for (var labelX = minX; labelX <= maxX; labelX += interval) {
@@ -85,53 +92,73 @@ class AxisLabeller {
             ? projection.leftMetrics()
             : projection.rightMetrics();
 
-        final interval = _applyIntervalConstraints(metrics.rangeY / labelCount);
-        final labelPoints = <LabelPoint>[];
-        if (interval > 0) {
-          List<double> labelValues = [];
-          if (metrics.minY < 0 && metrics.maxY > 0) {
-            for (var labelY = 0.0; labelY >= metrics.minY; labelY -= interval) {
-              labelValues.insert(0, labelY);
-            }
-            for (var labelY = interval;
-                labelY <= metrics.maxY;
-                labelY += interval) {
-              labelValues.add(labelY);
-            }
-            if (axisStyle.skipFirstLabel &&
-                labelValues.isNotEmpty &&
-                labelValues.first == metrics.minY) {
-              labelValues.remove(0);
-            }
-            if (axisStyle.skipLastLabel &&
-                labelValues.isNotEmpty &&
-                labelValues.last == metrics.maxY) {
-              labelValues.removeLast();
-            }
-          } else {
-            for (var labelY = metrics.minY;
-                labelY <= metrics.maxY;
-                labelY += interval) {
-              if ((axisStyle.skipFirstLabel && labelY == metrics.minY) ||
-                  (axisStyle.skipLastLabel &&
-                      (labelY + interval) > metrics.maxY)) {
-                continue;
-              }
-              labelValues.add(labelY);
-            }
-          }
-          for (var labelY in labelValues) {
-            final text = axisStyle.labelProvider(DataPoint(x: 0, y: labelY));
+        if (axisStyle.explicitTickValues != null) {
+          final labelPoints = <LabelPoint>[];
+          for (final tickValue in axisStyle.explicitTickValues!) {
+            if (tickValue < metrics.minY || tickValue > metrics.maxY) continue;
+            final text =
+                axisStyle.labelProvider(DataPoint(x: 0, y: tickValue));
             final painter = _createPainter(text);
-
             final center = projection.toPixel(
                 axisDependency: dataSet.axisDependency,
-                data: Offset(0, labelY));
+                data: Offset(0, tickValue));
             labelPoints.add(LabelPoint(text, painter.height, painter.width,
                 painter.height, center.dy));
           }
+          _labelPoints = labelPoints;
+        } else {
+          final interval =
+              _applyIntervalConstraints(metrics.rangeY / labelCount);
+          final labelPoints = <LabelPoint>[];
+          if (interval > 0) {
+            List<double> labelValues = [];
+            if (metrics.minY < 0 && metrics.maxY > 0) {
+              for (var labelY = 0.0;
+                  labelY >= metrics.minY;
+                  labelY -= interval) {
+                labelValues.insert(0, labelY);
+              }
+              for (var labelY = interval;
+                  labelY <= metrics.maxY;
+                  labelY += interval) {
+                labelValues.add(labelY);
+              }
+              if (axisStyle.skipFirstLabel &&
+                  labelValues.isNotEmpty &&
+                  labelValues.first == metrics.minY) {
+                labelValues.remove(0);
+              }
+              if (axisStyle.skipLastLabel &&
+                  labelValues.isNotEmpty &&
+                  labelValues.last == metrics.maxY) {
+                labelValues.removeLast();
+              }
+            } else {
+              for (var labelY = metrics.minY;
+                  labelY <= metrics.maxY;
+                  labelY += interval) {
+                if ((axisStyle.skipFirstLabel && labelY == metrics.minY) ||
+                    (axisStyle.skipLastLabel &&
+                        (labelY + interval) > metrics.maxY)) {
+                  continue;
+                }
+                labelValues.add(labelY);
+              }
+            }
+            for (var labelY in labelValues) {
+              final text =
+                  axisStyle.labelProvider(DataPoint(x: 0, y: labelY));
+              final painter = _createPainter(text);
+
+              final center = projection.toPixel(
+                  axisDependency: dataSet.axisDependency,
+                  data: Offset(0, labelY));
+              labelPoints.add(LabelPoint(text, painter.height, painter.width,
+                  painter.height, center.dy));
+            }
+          }
+          _labelPoints = labelPoints;
         }
-        _labelPoints = labelPoints;
       }
     }
     return _labelPoints!;

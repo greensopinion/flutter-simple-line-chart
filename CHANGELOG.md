@@ -1,3 +1,7 @@
+## 1.6.2
+
+* add support for explicit label ticks on `AxisStyle.explicitTickValues`
+
 ## 1.6.1
 
 * `LineChartController.selection` no longer throws when set before the

@@ -219,6 +219,16 @@ bool _bandsEqual(List<HorizontalBand>? a, List<HorizontalBand>? b) {
   return true;
 }
 
+bool _listEquals(List<double>? a, List<double>? b) {
+  if (identical(a, b)) return true;
+  if (a == null || b == null) return false;
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
 /// A horizontal region of the plot that renders as a background band behind
 /// gridlines and datasets. Useful for showing threshold regions or category
 /// zones (e.g. AQI category bands) without dedicating axis label space.
@@ -345,6 +355,10 @@ class AxisStyle {
   /// of values in the series.
   final double? minimumRange;
 
+  /// when non-null, the axis places ticks at exactly these values
+  /// instead of computing evenly-spaced intervals.
+  final List<double>? explicitTickValues;
+
   AxisStyle(
       {required this.textStyle,
       required this.labelInsets,
@@ -364,7 +378,8 @@ class AxisStyle {
       this.marginAbove,
       this.marginBelow,
       this.applyMarginBelow,
-      this.minimumRange});
+      this.minimumRange,
+      this.explicitTickValues});
 
   double get fontSize => textStyle.fontSize ?? defaultFontSize;
 
@@ -388,7 +403,8 @@ class AxisStyle {
       marginAbove,
       marginBelow,
       applyMarginBelow,
-      minimumRange);
+      Object.hash(minimumRange,
+          explicitTickValues == null ? null : Object.hashAll(explicitTickValues!)));
 
   @override
   bool operator ==(Object other) =>
@@ -412,7 +428,7 @@ class AxisStyle {
       other.marginBelow == marginBelow &&
       other.minimumRange == minimumRange &&
       other.applyMarginBelow == applyMarginBelow &&
-      other.textStyle == textStyle;
+      _listEquals(other.explicitTickValues, explicitTickValues);
 
   AxisStyle copyWith(
       {int? maxLabels,
@@ -433,7 +449,8 @@ class AxisStyle {
       double? marginAbove,
       double? marginBelow,
       AxisValuePredicate? applyMarginBelow,
-      double? minimumRange}) {
+      double? minimumRange,
+      List<double>? explicitTickValues}) {
     return AxisStyle(
         textStyle: textStyle ?? this.textStyle,
         labelInsets: labelInsets ?? this.labelInsets,
@@ -454,7 +471,8 @@ class AxisStyle {
         marginAbove: marginAbove ?? this.marginAbove,
         marginBelow: marginBelow ?? this.marginBelow,
         applyMarginBelow: applyMarginBelow ?? this.applyMarginBelow,
-        minimumRange: minimumRange ?? this.minimumRange);
+        minimumRange: minimumRange ?? this.minimumRange,
+        explicitTickValues: explicitTickValues ?? this.explicitTickValues);
   }
 }
 
