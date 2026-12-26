@@ -17,19 +17,41 @@ class Projection {
     _yTransform = 1.0;
     final minX = _minX();
     final maxX = _maxX();
-    _leftMetrics =
-        _DatasetMetrics(style, data, minX, maxX, YAxisDependency.LEFT);
-    _rightMetrics =
-        _DatasetMetrics(style, data, minX, maxX, YAxisDependency.RIGHT);
+    _leftMetrics = _DatasetMetrics(
+      style,
+      data,
+      minX,
+      maxX,
+      YAxisDependency.LEFT,
+    );
+    _rightMetrics = _DatasetMetrics(
+      style,
+      data,
+      minX,
+      maxX,
+      YAxisDependency.RIGHT,
+    );
   }
 
-  Projection._(this.style, this.size, this.data, this._leftMetrics,
-      this._rightMetrics, this._yTransform);
+  Projection._(
+    this.style,
+    this.size,
+    this.data,
+    this._leftMetrics,
+    this._rightMetrics,
+    this._yTransform,
+  );
 
   Projection yTransform(double transform) {
     assert(transform >= 0 && transform <= 1.0);
     return Projection._(
-        style, size, data, _leftMetrics, _rightMetrics, transform);
+      style,
+      size,
+      data,
+      _leftMetrics,
+      _rightMetrics,
+      transform,
+    );
   }
 
   ProjectionDatasetMetrics leftMetrics() =>
@@ -41,10 +63,13 @@ class Projection {
   _DatasetMetrics _metrics(YAxisDependency axisDependency) =>
       axisDependency == YAxisDependency.LEFT ? _leftMetrics : _rightMetrics;
 
-  Offset toPixel(
-      {required YAxisDependency axisDependency, required Offset data}) {
+  Offset toPixel({
+    required YAxisDependency axisDependency,
+    required Offset data,
+  }) {
     final metrics = _metrics(axisDependency);
-    var y = size.height -
+    var y =
+        size.height -
         (((data.dy - metrics.minY) / metrics.yRange) * size.height) *
             _yTransform;
     var x = ((data.dx - metrics.minX) / metrics.xRange) * size.width;
@@ -53,12 +78,16 @@ class Projection {
 
   List<QualifiedDataPoint> fromPixel({required Offset position}) {
     return _fromPixel(
-            axisDependency: YAxisDependency.LEFT, position: position) +
+          axisDependency: YAxisDependency.LEFT,
+          position: position,
+        ) +
         _fromPixel(axisDependency: YAxisDependency.RIGHT, position: position);
   }
 
-  List<QualifiedDataPoint> _fromPixel(
-      {required YAxisDependency axisDependency, required Offset position}) {
+  List<QualifiedDataPoint> _fromPixel({
+    required YAxisDependency axisDependency,
+    required Offset position,
+  }) {
     final metrics = _metrics(axisDependency);
     final dataX = ((position.dx / size.width) * metrics.xRange) + metrics.minX;
     return data
@@ -125,7 +154,12 @@ class _DatasetMetrics {
   double get yRange => _yRange;
 
   _DatasetMetrics(
-      this.style, this.data, this.minX, this.maxX, this.axisDependency) {
+    this.style,
+    this.data,
+    this.minX,
+    this.maxX,
+    this.axisDependency,
+  ) {
     _minY = _dataMinY().floorToDouble();
     _maxY = _dataMaxY().ceilToDouble();
     xRange = maxX - minX;

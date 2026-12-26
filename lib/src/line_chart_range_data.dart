@@ -39,13 +39,14 @@ class RangeDataset {
   final bool includeInLegend;
   double gradientDistance;
 
-  RangeDataset(
-      {required this.label,
-      required this.axisDependency,
-      required this.ranges,
-      required this.bounds,
-      this.gradientDistance = 0.0,
-      this.includeInLegend = true});
+  RangeDataset({
+    required this.label,
+    required this.axisDependency,
+    required this.ranges,
+    required this.bounds,
+    this.gradientDistance = 0.0,
+    this.includeInLegend = true,
+  });
 
   @override
   bool operator ==(other) =>

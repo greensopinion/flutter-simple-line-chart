@@ -12,38 +12,61 @@ class LineChartSelectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<SelectionModel>(builder: (context, selectionModel, child) {
-      final selectionStyle = style.selectionLabelStyle!;
-      final children = <Widget>[];
-      final xLabelProvider = selectionStyle.xAxisLabelProvider;
-      if (xLabelProvider != null && selectionModel.selection.isNotEmpty) {
-        final point = selectionModel.selection.first;
-        children.add(Text(xLabelProvider(point.dataPoint),
-            style: style.selectionLabelStyle!.textStyle));
-      }
-      children.addAll(labels(selectionStyle.leftYAxisLabelProvider,
-          YAxisDependency.LEFT, selectionModel));
-      children.addAll(labels(selectionStyle.rightYAxisLabelProvider,
-          YAxisDependency.RIGHT, selectionModel));
-      final background = Theme.of(context).canvasColor;
-      return Container(
-        decoration: BoxDecoration(
+    return Consumer<SelectionModel>(
+      builder: (context, selectionModel, child) {
+        final selectionStyle = style.selectionLabelStyle!;
+        final children = <Widget>[];
+        final xLabelProvider = selectionStyle.xAxisLabelProvider;
+        if (xLabelProvider != null && selectionModel.selection.isNotEmpty) {
+          final point = selectionModel.selection.first;
+          children.add(
+            Text(
+              xLabelProvider(point.dataPoint),
+              style: style.selectionLabelStyle!.textStyle,
+            ),
+          );
+        }
+        children.addAll(
+          labels(
+            selectionStyle.leftYAxisLabelProvider,
+            YAxisDependency.LEFT,
+            selectionModel,
+          ),
+        );
+        children.addAll(
+          labels(
+            selectionStyle.rightYAxisLabelProvider,
+            YAxisDependency.RIGHT,
+            selectionModel,
+          ),
+        );
+        final background = Theme.of(context).canvasColor;
+        return Container(
+          decoration: BoxDecoration(
             color: background,
             borderRadius: BorderRadius.circular(5),
             border: Border.all(
-                color: selectionStyle.borderColor,
-                width: selectionStyle.borderSize)),
-        child: Padding(
+              color: selectionStyle.borderColor,
+              width: selectionStyle.borderSize,
+            ),
+          ),
+          child: Padding(
             padding: EdgeInsets.all(5),
             child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: children)),
-      );
-    });
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: children,
+            ),
+          ),
+        );
+      },
+    );
   }
 
-  List<Widget> labels(LabelFunction? labelProvider, YAxisDependency dependency,
-      SelectionModel selectionModel) {
+  List<Widget> labels(
+    LabelFunction? labelProvider,
+    YAxisDependency dependency,
+    SelectionModel selectionModel,
+  ) {
     if (labelProvider == null) {
       return [];
     }

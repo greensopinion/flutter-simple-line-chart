@@ -10,9 +10,11 @@ class LineChartBackgroundBands extends StatelessWidget {
   final LineChartStyle style;
   final LineChartData data;
 
-  const LineChartBackgroundBands(
-      {Key? key, required this.style, required this.data})
-      : super(key: key);
+  const LineChartBackgroundBands({
+    Key? key,
+    required this.style,
+    required this.data,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,12 +22,15 @@ class LineChartBackgroundBands extends StatelessWidget {
     if (bands == null || bands.isEmpty) {
       return const SizedBox.shrink();
     }
-    return LayoutBuilder(builder: (context, constraints) {
-      final size = Size(constraints.maxWidth, constraints.maxHeight);
-      return CustomPaint(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = Size(constraints.maxWidth, constraints.maxHeight);
+        return CustomPaint(
           size: size,
-          painter: _BackgroundBandsPainter(style: style, data: data));
-    });
+          painter: _BackgroundBandsPainter(style: style, data: data),
+        );
+      },
+    );
   }
 }
 
@@ -49,16 +54,22 @@ class _BackgroundBandsPainter extends CustomPainter {
     for (final band in bands) {
       final top = projection
           .toPixel(
-              axisDependency: YAxisDependency.LEFT,
-              data: Offset(0, band.yMax))
+            axisDependency: YAxisDependency.LEFT,
+            data: Offset(0, band.yMax),
+          )
           .dy;
       final bottom = projection
           .toPixel(
-              axisDependency: YAxisDependency.LEFT,
-              data: Offset(0, band.yMin))
+            axisDependency: YAxisDependency.LEFT,
+            data: Offset(0, band.yMin),
+          )
           .dy;
-      final rect =
-          Rect.fromLTRB(0, top, size.width, bottom).intersect(Offset.zero & size);
+      final rect = Rect.fromLTRB(
+        0,
+        top,
+        size.width,
+        bottom,
+      ).intersect(Offset.zero & size);
       if (rect.isEmpty) continue;
       final paint = Paint()
         ..color = band.color

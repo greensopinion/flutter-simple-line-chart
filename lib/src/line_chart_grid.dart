@@ -8,12 +8,12 @@ class LineChartGrid extends StatelessWidget {
   final AxisLabeller? xLabeller;
   final AxisLabeller? yLabeller;
 
-  const LineChartGrid(
-      {Key? key,
-      required this.style,
-      required this.xLabeller,
-      required this.yLabeller})
-      : super(key: key);
+  const LineChartGrid({
+    Key? key,
+    required this.style,
+    required this.xLabeller,
+    required this.yLabeller,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,10 @@ class _GridPainter extends CustomPainter {
       final margin = 4 * style.lineSize;
       if (rightProximity > margin && leftProximity > margin) {
         canvas.drawLine(
-            Offset(p.center, 0), Offset(p.center, size.height), linePaint);
+          Offset(p.center, 0),
+          Offset(p.center, size.height),
+          linePaint,
+        );
       }
     });
     yLabeller?.labelPoints().forEach((p) {
@@ -54,7 +57,10 @@ class _GridPainter extends CustomPainter {
       final margin = 4 * style.lineSize;
       if (bottomProximity > margin && topProximity > margin) {
         canvas.drawLine(
-            Offset(0, p.center), Offset(size.width, p.center), linePaint);
+          Offset(0, p.center),
+          Offset(size.width, p.center),
+          linePaint,
+        );
       }
     });
   }

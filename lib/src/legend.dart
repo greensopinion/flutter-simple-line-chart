@@ -8,36 +8,48 @@ class Legend extends StatelessWidget {
   final LineChartStyle style;
 
   const Legend({Key? key, required this.style, required this.data})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final items = data.datasets
+    final items =
+        data.datasets
             .asMap()
             .entries
-            .map((e) => LegendItem(
-                label: e.value.label, style: style.datasetStyleOfIndex(e.key)))
+            .map(
+              (e) => LegendItem(
+                label: e.value.label,
+                style: style.datasetStyleOfIndex(e.key),
+              ),
+            )
             .toList() +
         data.rangeDatasets
             .asMap()
             .entries
             .where((e) => e.value.includeInLegend)
             .map((e) {
-          final datasetStyle =
-              style.datasetStyleOfIndex(e.key + data.datasets.length);
-          return LegendItem(label: e.value.label, style: datasetStyle);
-        }).toList();
+              final datasetStyle = style.datasetStyleOfIndex(
+                e.key + data.datasets.length,
+              );
+              return LegendItem(label: e.value.label, style: datasetStyle);
+            })
+            .toList();
     final legendStyle = style.legendStyle!;
     final boxSize =
         (legendStyle.textStyle.fontSize ?? LegendStyle.defaultFontSize);
     return Padding(
-        padding: legendStyle.insets,
-        child: Wrap(
-            children: items
-                .map((e) => Padding(
-                    padding: EdgeInsets.only(right: boxSize),
-                    child: _LegendItem(item: e, legendStyle: legendStyle)))
-                .toList()));
+      padding: legendStyle.insets,
+      child: Wrap(
+        children: items
+            .map(
+              (e) => Padding(
+                padding: EdgeInsets.only(right: boxSize),
+                child: _LegendItem(item: e, legendStyle: legendStyle),
+              ),
+            )
+            .toList(),
+      ),
+    );
   }
 }
 
@@ -60,18 +72,28 @@ class _LegendItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorBox = SizedBox(
-        width: boxSize,
-        height: boxSize,
-        child: Container(
-            decoration: BoxDecoration(
-                border: Border.all(
-                    color: legendStyle.borderColor,
-                    width: legendStyle.borderSize),
-                color: item.style.color)));
+      width: boxSize,
+      height: boxSize,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: legendStyle.borderColor,
+            width: legendStyle.borderSize,
+          ),
+          color: item.style.color,
+        ),
+      ),
+    );
     final label = Text(item.label, style: legendStyle.textStyle);
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      colorBox,
-      Padding(padding: EdgeInsets.only(left: boxSize / 2.0), child: label)
-    ]);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        colorBox,
+        Padding(
+          padding: EdgeInsets.only(left: boxSize / 2.0),
+          child: label,
+        ),
+      ],
+    );
   }
 }

@@ -68,12 +68,12 @@ class Dataset {
   final YAxisDependency axisDependency;
   final List<DataPoint> dataPoints;
 
-  Dataset(
-      {required this.label,
-      String? shortLabel,
-      this.axisDependency = YAxisDependency.LEFT,
-      required this.dataPoints})
-      : this.shortLabel = shortLabel ?? label;
+  Dataset({
+    required this.label,
+    String? shortLabel,
+    this.axisDependency = YAxisDependency.LEFT,
+    required this.dataPoints,
+  }) : this.shortLabel = shortLabel ?? label;
 
   double get maxY =>
       dataPoints.isEmpty ? 0 : dataPoints.map((e) => e.y).reduce(max);

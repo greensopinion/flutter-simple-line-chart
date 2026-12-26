@@ -9,8 +9,9 @@ class LineChartSelection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Consumer<SelectionModel>(
-        builder: (context, selectionModel, child) =>
-            CustomPaint(painter: _SelectionPainter(selectionModel)));
+      builder: (context, selectionModel, child) =>
+          CustomPaint(painter: _SelectionPainter(selectionModel)),
+    );
   }
 }
 
@@ -30,15 +31,22 @@ class _SelectionPainter extends CustomPainter {
           ..isAntiAlias = true
           ..style = PaintingStyle.stroke;
         final point = selectionModel.projection.toPixel(
-            axisDependency: selected.dataset.axisDependency,
-            data: selected.dataPoint.toOffset());
+          axisDependency: selected.dataset.axisDependency,
+          data: selected.dataPoint.toOffset(),
+        );
         if (style.horizontal) {
           canvas.drawLine(
-              Offset(0, point.dy), Offset(size.width, point.dy), linePaint);
+            Offset(0, point.dy),
+            Offset(size.width, point.dy),
+            linePaint,
+          );
         }
         if (style.vertical) {
           canvas.drawLine(
-              Offset(point.dx, 0), Offset(point.dx, size.height), linePaint);
+            Offset(point.dx, 0),
+            Offset(point.dx, size.height),
+            linePaint,
+          );
         }
       });
     }

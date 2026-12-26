@@ -27,21 +27,24 @@ class LineChartStyle {
   /// a label rendered inside the plot area at the right edge.
   final List<HorizontalBand>? backgroundBands;
 
-  LineChartStyle(
-      {required this.legendStyle,
-      required this.datasetStyles,
-      this.rangeDatasetStyle,
-      this.topAxisStyle,
-      this.bottomAxisStyle,
-      this.leftAxisStyle,
-      this.rightAxisStyle,
-      this.highlightStyle,
-      this.selectionLabelStyle,
-      this.backgroundBands,
-      this.animationDuration = const Duration(seconds: 1)});
+  LineChartStyle({
+    required this.legendStyle,
+    required this.datasetStyles,
+    this.rangeDatasetStyle,
+    this.topAxisStyle,
+    this.bottomAxisStyle,
+    this.leftAxisStyle,
+    this.rightAxisStyle,
+    this.highlightStyle,
+    this.selectionLabelStyle,
+    this.backgroundBands,
+    this.animationDuration = const Duration(seconds: 1),
+  });
 
-  factory LineChartStyle.fromTheme(BuildContext context,
-      {List<Color>? datasetColors}) {
+  factory LineChartStyle.fromTheme(
+    BuildContext context, {
+    List<Color>? datasetColors,
+  }) {
     final theme = Theme.of(context);
     final textStyle = theme.textTheme.bodyLarge ?? theme.textTheme.bodyMedium!;
     final fontHeight = createTextPainter(textStyle, 'SAMPLE').height;
@@ -50,8 +53,10 @@ class LineChartStyle {
         .map((c) => DatasetStyle(color: c))
         .toList();
     final legendInsets = EdgeInsets.only(top: fontHeight / 2);
-    final highlight =
-        HighlightStyle(color: _Colors.highlight, lineSize: _defaultLineSize);
+    final highlight = HighlightStyle(
+      color: _Colors.highlight,
+      lineSize: _defaultLineSize,
+    );
     final selectionLabelStyle = SelectionLabelStyle(
       borderColor: lineColor,
       textStyle: textStyle,
@@ -61,31 +66,39 @@ class LineChartStyle {
     );
     final labelInset = (fontHeight / 2).ceilToDouble();
     return LineChartStyle(
-        legendStyle: LegendStyle(
-            borderColor: lineColor, textStyle: textStyle, insets: legendInsets),
-        datasetStyles: datasetStyles,
-        highlightStyle: highlight,
-        topAxisStyle: AxisStyle(
-            textStyle: textStyle,
-            lineColor: lineColor,
-            labelProvider: (point) => _defaultLabelProvider(point.x),
-            labelInsets: EdgeInsets.only(bottom: labelInset)),
-        bottomAxisStyle: AxisStyle(
-            textStyle: textStyle,
-            lineColor: lineColor,
-            labelProvider: (point) => _defaultLabelProvider(point.x),
-            labelInsets: EdgeInsets.only(top: labelInset)),
-        leftAxisStyle: AxisStyle(
-            textStyle: textStyle,
-            labelInsets: EdgeInsets.only(right: labelInset),
-            labelProvider: (point) => _defaultLabelProvider(point.y),
-            lineColor: lineColor),
-        rightAxisStyle: AxisStyle(
-            textStyle: textStyle,
-            labelInsets: EdgeInsets.only(left: labelInset),
-            labelProvider: (point) => _defaultLabelProvider(point.y),
-            lineColor: lineColor),
-        selectionLabelStyle: selectionLabelStyle);
+      legendStyle: LegendStyle(
+        borderColor: lineColor,
+        textStyle: textStyle,
+        insets: legendInsets,
+      ),
+      datasetStyles: datasetStyles,
+      highlightStyle: highlight,
+      topAxisStyle: AxisStyle(
+        textStyle: textStyle,
+        lineColor: lineColor,
+        labelProvider: (point) => _defaultLabelProvider(point.x),
+        labelInsets: EdgeInsets.only(bottom: labelInset),
+      ),
+      bottomAxisStyle: AxisStyle(
+        textStyle: textStyle,
+        lineColor: lineColor,
+        labelProvider: (point) => _defaultLabelProvider(point.x),
+        labelInsets: EdgeInsets.only(top: labelInset),
+      ),
+      leftAxisStyle: AxisStyle(
+        textStyle: textStyle,
+        labelInsets: EdgeInsets.only(right: labelInset),
+        labelProvider: (point) => _defaultLabelProvider(point.y),
+        lineColor: lineColor,
+      ),
+      rightAxisStyle: AxisStyle(
+        textStyle: textStyle,
+        labelInsets: EdgeInsets.only(left: labelInset),
+        labelProvider: (point) => _defaultLabelProvider(point.y),
+        lineColor: lineColor,
+      ),
+      selectionLabelStyle: selectionLabelStyle,
+    );
   }
 
   DatasetStyle datasetStyleOfIndex(int index) {
@@ -95,51 +108,55 @@ class LineChartStyle {
     return datasetStyles[index];
   }
 
-  LineChartStyle copyWith(
-      {LegendStyle? legendStyle,
-      List<DatasetStyle>? datasetStyles,
-      RangeDatasetStyle? rangeDatasetStyle,
-      AxisStyle? topAxisStyle,
-      AxisStyle? bottomAxisStyle,
-      AxisStyle? leftAxisStyle,
-      AxisStyle? rightAxisStyle,
-      SelectionLabelStyle? selectionLabelStyle,
-      Duration? animationDuration,
-      HighlightStyle? highlightStyle,
-      List<HorizontalBand>? backgroundBands}) {
+  LineChartStyle copyWith({
+    LegendStyle? legendStyle,
+    List<DatasetStyle>? datasetStyles,
+    RangeDatasetStyle? rangeDatasetStyle,
+    AxisStyle? topAxisStyle,
+    AxisStyle? bottomAxisStyle,
+    AxisStyle? leftAxisStyle,
+    AxisStyle? rightAxisStyle,
+    SelectionLabelStyle? selectionLabelStyle,
+    Duration? animationDuration,
+    HighlightStyle? highlightStyle,
+    List<HorizontalBand>? backgroundBands,
+  }) {
     return LineChartStyle(
-        legendStyle: legendStyle ?? this.legendStyle,
-        datasetStyles: datasetStyles ?? this.datasetStyles,
-        rangeDatasetStyle: rangeDatasetStyle ?? this.rangeDatasetStyle,
-        animationDuration: animationDuration ?? this.animationDuration,
-        bottomAxisStyle: bottomAxisStyle ?? this.bottomAxisStyle,
-        leftAxisStyle: leftAxisStyle ?? this.leftAxisStyle,
-        rightAxisStyle: rightAxisStyle ?? this.rightAxisStyle,
-        topAxisStyle: topAxisStyle ?? this.topAxisStyle,
-        selectionLabelStyle: selectionLabelStyle ?? this.selectionLabelStyle,
-        highlightStyle: highlightStyle ?? this.highlightStyle,
-        backgroundBands: backgroundBands ?? this.backgroundBands);
+      legendStyle: legendStyle ?? this.legendStyle,
+      datasetStyles: datasetStyles ?? this.datasetStyles,
+      rangeDatasetStyle: rangeDatasetStyle ?? this.rangeDatasetStyle,
+      animationDuration: animationDuration ?? this.animationDuration,
+      bottomAxisStyle: bottomAxisStyle ?? this.bottomAxisStyle,
+      leftAxisStyle: leftAxisStyle ?? this.leftAxisStyle,
+      rightAxisStyle: rightAxisStyle ?? this.rightAxisStyle,
+      topAxisStyle: topAxisStyle ?? this.topAxisStyle,
+      selectionLabelStyle: selectionLabelStyle ?? this.selectionLabelStyle,
+      highlightStyle: highlightStyle ?? this.highlightStyle,
+      backgroundBands: backgroundBands ?? this.backgroundBands,
+    );
   }
 
   /// Copies the style with the specified axes. Differs from [copyWith]
   /// in that unxpecified or null axes are not present in the copy.
   /// Useful for removing axes.
-  LineChartStyle copyWithAxes(
-      {AxisStyle? topAxisStyle,
-      AxisStyle? bottomAxisStyle,
-      AxisStyle? leftAxisStyle,
-      AxisStyle? rightAxisStyle}) {
+  LineChartStyle copyWithAxes({
+    AxisStyle? topAxisStyle,
+    AxisStyle? bottomAxisStyle,
+    AxisStyle? leftAxisStyle,
+    AxisStyle? rightAxisStyle,
+  }) {
     return LineChartStyle(
-        legendStyle: legendStyle,
-        datasetStyles: datasetStyles,
-        animationDuration: animationDuration,
-        bottomAxisStyle: bottomAxisStyle,
-        leftAxisStyle: leftAxisStyle,
-        rightAxisStyle: rightAxisStyle,
-        topAxisStyle: topAxisStyle,
-        selectionLabelStyle: selectionLabelStyle,
-        highlightStyle: highlightStyle,
-        backgroundBands: backgroundBands);
+      legendStyle: legendStyle,
+      datasetStyles: datasetStyles,
+      animationDuration: animationDuration,
+      bottomAxisStyle: bottomAxisStyle,
+      leftAxisStyle: leftAxisStyle,
+      rightAxisStyle: rightAxisStyle,
+      topAxisStyle: topAxisStyle,
+      selectionLabelStyle: selectionLabelStyle,
+      highlightStyle: highlightStyle,
+      backgroundBands: backgroundBands,
+    );
   }
 
   LineChartStyle copyWithoutLegend() {
@@ -148,50 +165,58 @@ class LineChartStyle {
 
   /// Copies the style with the indicated elements removed.
   /// pass true to remove elements
-  LineChartStyle copyRemoving(
-      {legend = false,
-      selectionLabel = false,
-      bottomAxis = false,
-      topAxis = false,
-      leftAxis = false,
-      rightAxis = false}) {
+  LineChartStyle copyRemoving({
+    legend = false,
+    selectionLabel = false,
+    bottomAxis = false,
+    topAxis = false,
+    leftAxis = false,
+    rightAxis = false,
+  }) {
     return LineChartStyle(
-        legendStyle: legend ? null : legendStyle,
-        datasetStyles: datasetStyles,
-        animationDuration: animationDuration,
-        bottomAxisStyle: bottomAxis ? null : bottomAxisStyle,
-        leftAxisStyle: leftAxis ? null : leftAxisStyle,
-        rightAxisStyle: rightAxis ? null : rightAxisStyle,
-        topAxisStyle: topAxis ? null : topAxisStyle,
-        selectionLabelStyle: selectionLabel ? null : selectionLabelStyle,
-        highlightStyle: highlightStyle,
-        backgroundBands: backgroundBands);
+      legendStyle: legend ? null : legendStyle,
+      datasetStyles: datasetStyles,
+      animationDuration: animationDuration,
+      bottomAxisStyle: bottomAxis ? null : bottomAxisStyle,
+      leftAxisStyle: leftAxis ? null : leftAxisStyle,
+      rightAxisStyle: rightAxis ? null : rightAxisStyle,
+      topAxisStyle: topAxis ? null : topAxisStyle,
+      selectionLabelStyle: selectionLabel ? null : selectionLabelStyle,
+      highlightStyle: highlightStyle,
+      backgroundBands: backgroundBands,
+    );
   }
 
   /// Copies the style with the indicated axis removed.
   /// pass true to remove the named axis.
-  LineChartStyle copyRemovingAxis(
-      {bool left = false,
-      bool right = false,
-      bool top = false,
-      bool bottom = false}) {
+  LineChartStyle copyRemovingAxis({
+    bool left = false,
+    bool right = false,
+    bool top = false,
+    bool bottom = false,
+  }) {
     return copyRemoving(
-        leftAxis: left, rightAxis: right, topAxis: top, bottomAxis: bottom);
+      leftAxis: left,
+      rightAxis: right,
+      topAxis: top,
+      bottomAxis: bottom,
+    );
   }
 
   @override
   int get hashCode => Object.hash(
-      legendStyle,
-      Object.hashAll(datasetStyles),
-      rangeDatasetStyle,
-      topAxisStyle,
-      bottomAxisStyle,
-      leftAxisStyle,
-      rightAxisStyle,
-      animationDuration,
-      selectionLabelStyle,
-      highlightStyle,
-      backgroundBands == null ? null : Object.hashAll(backgroundBands!));
+    legendStyle,
+    Object.hashAll(datasetStyles),
+    rangeDatasetStyle,
+    topAxisStyle,
+    bottomAxisStyle,
+    leftAxisStyle,
+    rightAxisStyle,
+    animationDuration,
+    selectionLabelStyle,
+    highlightStyle,
+    backgroundBands == null ? null : Object.hashAll(backgroundBands!),
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -268,8 +293,8 @@ class HorizontalBand {
   double get yMax => yStart <= yEnd ? yEnd : yStart;
 
   @override
-  int get hashCode => Object.hash(
-      yStart, yEnd, color, insetLabel, textStyle, showLabelChip);
+  int get hashCode =>
+      Object.hash(yStart, yEnd, color, insetLabel, textStyle, showLabelChip);
 
   @override
   bool operator ==(Object other) =>
@@ -359,52 +384,56 @@ class AxisStyle {
   /// instead of computing evenly-spaced intervals.
   final List<double>? explicitTickValues;
 
-  AxisStyle(
-      {required this.textStyle,
-      required this.labelInsets,
-      required this.labelProvider,
-      required this.lineColor,
-      this.lineSize = _defaultLineSize,
-      this.drawLabels = true,
-      this.maxLabels = 20,
-      this.labelCount,
-      this.skipFirstLabel = false,
-      this.skipLastLabel = false,
-      this.labelOnDatapoints = false,
-      this.labelIncrementMultiples,
-      this.absoluteMin,
-      this.clampedMin,
-      this.absoluteMax,
-      this.marginAbove,
-      this.marginBelow,
-      this.applyMarginBelow,
-      this.minimumRange,
-      this.explicitTickValues});
+  AxisStyle({
+    required this.textStyle,
+    required this.labelInsets,
+    required this.labelProvider,
+    required this.lineColor,
+    this.lineSize = _defaultLineSize,
+    this.drawLabels = true,
+    this.maxLabels = 20,
+    this.labelCount,
+    this.skipFirstLabel = false,
+    this.skipLastLabel = false,
+    this.labelOnDatapoints = false,
+    this.labelIncrementMultiples,
+    this.absoluteMin,
+    this.clampedMin,
+    this.absoluteMax,
+    this.marginAbove,
+    this.marginBelow,
+    this.applyMarginBelow,
+    this.minimumRange,
+    this.explicitTickValues,
+  });
 
   double get fontSize => textStyle.fontSize ?? defaultFontSize;
 
   @override
   int get hashCode => Object.hash(
-      maxLabels,
-      labelCount,
-      skipFirstLabel,
-      skipLastLabel,
-      labelOnDatapoints,
-      labelIncrementMultiples,
-      labelProvider,
-      textStyle,
-      drawLabels,
-      labelInsets,
-      lineColor,
-      lineSize,
-      absoluteMin,
-      clampedMin,
-      absoluteMax,
-      marginAbove,
-      marginBelow,
-      applyMarginBelow,
-      Object.hash(minimumRange,
-          explicitTickValues == null ? null : Object.hashAll(explicitTickValues!)));
+    maxLabels,
+    labelCount,
+    skipFirstLabel,
+    skipLastLabel,
+    labelOnDatapoints,
+    labelIncrementMultiples,
+    labelProvider,
+    textStyle,
+    drawLabels,
+    labelInsets,
+    lineColor,
+    lineSize,
+    absoluteMin,
+    clampedMin,
+    absoluteMax,
+    marginAbove,
+    marginBelow,
+    applyMarginBelow,
+    Object.hash(
+      minimumRange,
+      explicitTickValues == null ? null : Object.hashAll(explicitTickValues!),
+    ),
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -430,49 +459,51 @@ class AxisStyle {
       other.applyMarginBelow == applyMarginBelow &&
       _listEquals(other.explicitTickValues, explicitTickValues);
 
-  AxisStyle copyWith(
-      {int? maxLabels,
-      int? labelCount,
-      bool? skipFirstLabel,
-      bool? skipLastLabel,
-      bool? labelOnDatapoints,
-      int? labelIncrementMultiples,
-      LabelFunction? labelProvider,
-      TextStyle? textStyle,
-      bool? drawLabels,
-      EdgeInsets? labelInsets,
-      Color? lineColor,
-      double? lineSize,
-      double? absoluteMin,
-      double? clampedMin,
-      double? absoluteMax,
-      double? marginAbove,
-      double? marginBelow,
-      AxisValuePredicate? applyMarginBelow,
-      double? minimumRange,
-      List<double>? explicitTickValues}) {
+  AxisStyle copyWith({
+    int? maxLabels,
+    int? labelCount,
+    bool? skipFirstLabel,
+    bool? skipLastLabel,
+    bool? labelOnDatapoints,
+    int? labelIncrementMultiples,
+    LabelFunction? labelProvider,
+    TextStyle? textStyle,
+    bool? drawLabels,
+    EdgeInsets? labelInsets,
+    Color? lineColor,
+    double? lineSize,
+    double? absoluteMin,
+    double? clampedMin,
+    double? absoluteMax,
+    double? marginAbove,
+    double? marginBelow,
+    AxisValuePredicate? applyMarginBelow,
+    double? minimumRange,
+    List<double>? explicitTickValues,
+  }) {
     return AxisStyle(
-        textStyle: textStyle ?? this.textStyle,
-        labelInsets: labelInsets ?? this.labelInsets,
-        skipFirstLabel: skipFirstLabel ?? this.skipFirstLabel,
-        skipLastLabel: skipLastLabel ?? this.skipLastLabel,
-        labelOnDatapoints: labelOnDatapoints ?? this.labelOnDatapoints,
-        labelIncrementMultiples:
-            labelIncrementMultiples ?? this.labelIncrementMultiples,
-        labelProvider: labelProvider ?? this.labelProvider,
-        lineColor: lineColor ?? this.lineColor,
-        lineSize: lineSize ?? this.lineSize,
-        drawLabels: drawLabels ?? this.drawLabels,
-        maxLabels: maxLabels ?? this.maxLabels,
-        labelCount: labelCount ?? this.labelCount,
-        absoluteMin: absoluteMin ?? this.absoluteMin,
-        clampedMin: clampedMin ?? this.clampedMin,
-        absoluteMax: absoluteMax ?? this.absoluteMax,
-        marginAbove: marginAbove ?? this.marginAbove,
-        marginBelow: marginBelow ?? this.marginBelow,
-        applyMarginBelow: applyMarginBelow ?? this.applyMarginBelow,
-        minimumRange: minimumRange ?? this.minimumRange,
-        explicitTickValues: explicitTickValues ?? this.explicitTickValues);
+      textStyle: textStyle ?? this.textStyle,
+      labelInsets: labelInsets ?? this.labelInsets,
+      skipFirstLabel: skipFirstLabel ?? this.skipFirstLabel,
+      skipLastLabel: skipLastLabel ?? this.skipLastLabel,
+      labelOnDatapoints: labelOnDatapoints ?? this.labelOnDatapoints,
+      labelIncrementMultiples:
+          labelIncrementMultiples ?? this.labelIncrementMultiples,
+      labelProvider: labelProvider ?? this.labelProvider,
+      lineColor: lineColor ?? this.lineColor,
+      lineSize: lineSize ?? this.lineSize,
+      drawLabels: drawLabels ?? this.drawLabels,
+      maxLabels: maxLabels ?? this.maxLabels,
+      labelCount: labelCount ?? this.labelCount,
+      absoluteMin: absoluteMin ?? this.absoluteMin,
+      clampedMin: clampedMin ?? this.clampedMin,
+      absoluteMax: absoluteMax ?? this.absoluteMax,
+      marginAbove: marginAbove ?? this.marginAbove,
+      marginBelow: marginBelow ?? this.marginBelow,
+      applyMarginBelow: applyMarginBelow ?? this.applyMarginBelow,
+      minimumRange: minimumRange ?? this.minimumRange,
+      explicitTickValues: explicitTickValues ?? this.explicitTickValues,
+    );
   }
 }
 
@@ -483,20 +514,25 @@ class LegendStyle {
   final EdgeInsets insets;
   final borderSize = 1.0;
 
-  LegendStyle(
-      {required this.borderColor,
-      required this.textStyle,
-      required this.insets});
+  LegendStyle({
+    required this.borderColor,
+    required this.textStyle,
+    required this.insets,
+  });
 
   double get fontSize => textStyle.fontSize ?? defaultFontSize;
   double get heightInsets => insets.top + insets.bottom + (borderSize * 2);
 
-  LegendStyle copyWith(
-      {Color? borderColor, TextStyle? textStyle, EdgeInsets? insets}) {
+  LegendStyle copyWith({
+    Color? borderColor,
+    TextStyle? textStyle,
+    EdgeInsets? insets,
+  }) {
     return LegendStyle(
-        borderColor: borderColor ?? this.borderColor,
-        textStyle: textStyle ?? this.textStyle,
-        insets: insets ?? this.insets);
+      borderColor: borderColor ?? this.borderColor,
+      textStyle: textStyle ?? this.textStyle,
+      insets: insets ?? this.insets,
+    );
   }
 
   @override
@@ -534,19 +570,21 @@ class SelectionLabelStyle {
   /// the width of the border line
   final borderSize = 1.0;
 
-  SelectionLabelStyle(
-      {this.leftYAxisLabelProvider,
-      this.rightYAxisLabelProvider,
-      this.xAxisLabelProvider,
-      required this.textStyle,
-      required this.borderColor});
+  SelectionLabelStyle({
+    this.leftYAxisLabelProvider,
+    this.rightYAxisLabelProvider,
+    this.xAxisLabelProvider,
+    required this.textStyle,
+    required this.borderColor,
+  });
 
-  SelectionLabelStyle copyWith(
-      {LabelFunction? leftYAxisLabelProvider,
-      LabelFunction? rightYAxisLabelProvider,
-      LabelFunction? xAxisLabelProvider,
-      TextStyle? textStyle,
-      Color? borderColor}) {
+  SelectionLabelStyle copyWith({
+    LabelFunction? leftYAxisLabelProvider,
+    LabelFunction? rightYAxisLabelProvider,
+    LabelFunction? xAxisLabelProvider,
+    TextStyle? textStyle,
+    Color? borderColor,
+  }) {
     return SelectionLabelStyle(
       leftYAxisLabelProvider:
           leftYAxisLabelProvider ?? this.leftYAxisLabelProvider,
@@ -559,20 +597,28 @@ class SelectionLabelStyle {
   }
 
   /// provides a copy of the style removing the specified elements
-  SelectionLabelStyle copyRemoving(
-      {leftAxisLabel = false, rightAxisLabel = false, xAxisLabel = false}) {
+  SelectionLabelStyle copyRemoving({
+    leftAxisLabel = false,
+    rightAxisLabel = false,
+    xAxisLabel = false,
+  }) {
     return SelectionLabelStyle(
-        leftYAxisLabelProvider: leftAxisLabel ? null : leftYAxisLabelProvider,
-        rightYAxisLabelProvider:
-            rightAxisLabel ? null : rightYAxisLabelProvider,
-        xAxisLabelProvider: xAxisLabel ? null : xAxisLabelProvider,
-        textStyle: textStyle,
-        borderColor: borderColor);
+      leftYAxisLabelProvider: leftAxisLabel ? null : leftYAxisLabelProvider,
+      rightYAxisLabelProvider: rightAxisLabel ? null : rightYAxisLabelProvider,
+      xAxisLabelProvider: xAxisLabel ? null : xAxisLabelProvider,
+      textStyle: textStyle,
+      borderColor: borderColor,
+    );
   }
 
   @override
-  int get hashCode => Object.hash(borderColor, borderSize, xAxisLabelProvider,
-      rightYAxisLabelProvider, leftYAxisLabelProvider);
+  int get hashCode => Object.hash(
+    borderColor,
+    borderSize,
+    xAxisLabelProvider,
+    rightYAxisLabelProvider,
+    leftYAxisLabelProvider,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -610,25 +656,28 @@ class DatasetStyle {
   /// displayed in the chart.
   final DatasetFillBaseline fillBaseline;
 
-  DatasetStyle(
-      {required this.color,
-      this.fillOpacity = 0.25,
-      this.fillBaseline = DatasetFillBaseline.ZERO,
-      this.lineSize = defaultLineSize,
-      this.cubicIntensity = 0.2});
+  DatasetStyle({
+    required this.color,
+    this.fillOpacity = 0.25,
+    this.fillBaseline = DatasetFillBaseline.ZERO,
+    this.lineSize = defaultLineSize,
+    this.cubicIntensity = 0.2,
+  });
 
-  DatasetStyle copyWith(
-      {Color? color,
-      double? fillOpacity,
-      DatasetFillBaseline? fillBaseline,
-      double? lineSize,
-      double? cubicIntensity}) {
+  DatasetStyle copyWith({
+    Color? color,
+    double? fillOpacity,
+    DatasetFillBaseline? fillBaseline,
+    double? lineSize,
+    double? cubicIntensity,
+  }) {
     return DatasetStyle(
-        color: color ?? this.color,
-        fillOpacity: fillOpacity ?? this.fillOpacity,
-        fillBaseline: fillBaseline ?? this.fillBaseline,
-        lineSize: lineSize ?? this.lineSize,
-        cubicIntensity: cubicIntensity ?? this.cubicIntensity);
+      color: color ?? this.color,
+      fillOpacity: fillOpacity ?? this.fillOpacity,
+      fillBaseline: fillBaseline ?? this.fillBaseline,
+      lineSize: lineSize ?? this.lineSize,
+      cubicIntensity: cubicIntensity ?? this.cubicIntensity,
+    );
   }
 
   @override
@@ -651,19 +700,25 @@ class HighlightStyle {
   final bool vertical;
   final bool horizontal;
 
-  HighlightStyle(
-      {required this.color,
-      this.lineSize = _defaultLineSize,
-      this.vertical = true,
-      this.horizontal = true});
+  HighlightStyle({
+    required this.color,
+    this.lineSize = _defaultLineSize,
+    this.vertical = true,
+    this.horizontal = true,
+  });
 
-  HighlightStyle copyWith(
-      {Color? color, double? lineSize, bool? vertical, bool? horizontal}) {
+  HighlightStyle copyWith({
+    Color? color,
+    double? lineSize,
+    bool? vertical,
+    bool? horizontal,
+  }) {
     return HighlightStyle(
-        color: color ?? this.color,
-        lineSize: lineSize ?? this.lineSize,
-        vertical: vertical ?? this.vertical,
-        horizontal: horizontal ?? this.horizontal);
+      color: color ?? this.color,
+      lineSize: lineSize ?? this.lineSize,
+      vertical: vertical ?? this.vertical,
+      horizontal: horizontal ?? this.horizontal,
+    );
   }
 
   @override
@@ -679,12 +734,12 @@ class HighlightStyle {
 }
 
 List<Color> _defaultDatasetColors() => [
-      _Colors.first,
-      _Colors.second,
-      _Colors.third,
-      _Colors.fourth,
-      _Colors.fifth
-    ];
+  _Colors.first,
+  _Colors.second,
+  _Colors.third,
+  _Colors.fourth,
+  _Colors.fifth,
+];
 
 class _Colors {
   static final Color first = Colors.blue;

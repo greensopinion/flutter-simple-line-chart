@@ -10,13 +10,13 @@ class XAxis extends StatelessWidget {
   final AxisLabeller labeller;
   final double labelOffset;
 
-  const XAxis(
-      {Key? key,
-      required this.style,
-      required this.labeller,
-      required this.labelOffset,
-      required this.data})
-      : super(key: key);
+  const XAxis({
+    Key? key,
+    required this.style,
+    required this.labeller,
+    required this.labelOffset,
+    required this.data,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +30,9 @@ class XAxis extends StatelessWidget {
     }
     final children = labelPoints.map((p) {
       return Positioned(
-          child: Text(p.text, style: style.textStyle),
-          left: p.offset + labelOffset);
+        child: Text(p.text, style: style.textStyle),
+        left: p.offset + labelOffset,
+      );
     }).toList();
     return Container(
       width: labeller.length,

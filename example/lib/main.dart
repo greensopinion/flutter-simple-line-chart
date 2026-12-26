@@ -25,21 +25,25 @@ class MyHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Line Chart Example"),
-      ),
+      appBar: AppBar(title: Text("Line Chart Example")),
       body: SafeArea(
-          child: Padding(
-              padding: EdgeInsets.only(left: 16, right: 16),
-              child: LayoutBuilder(builder:
-                  (BuildContext context, BoxConstraints viewportConstraints) {
-                return SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.only(left: 16, right: 16),
+          child: LayoutBuilder(
+            builder:
+                (BuildContext context, BoxConstraints viewportConstraints) {
+                  return SingleChildScrollView(
                     child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: viewportConstraints.maxHeight,
-                        ),
-                        child: LineChartContent()));
-              }))),
+                      constraints: BoxConstraints(
+                        minHeight: viewportConstraints.maxHeight,
+                      ),
+                      child: LineChartContent(),
+                    ),
+                  );
+                },
+          ),
+        ),
+      ),
     );
   }
 }

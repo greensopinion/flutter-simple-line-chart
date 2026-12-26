@@ -20,8 +20,14 @@ class AxisLabeller {
   final double length;
   List<LabelPoint>? _labelPoints;
 
-  AxisLabeller(this.style, this.axisStyle, this.data,
-      YAxisDependency? axisDependency, this.axis, this.length) {
+  AxisLabeller(
+    this.style,
+    this.axisStyle,
+    this.data,
+    YAxisDependency? axisDependency,
+    this.axis,
+    this.length,
+  ) {
     this.axisDependency = axisDependency ?? YAxisDependency.LEFT;
   }
 
@@ -42,8 +48,10 @@ class AxisLabeller {
       axisDependency = YAxisDependency.LEFT;
       datasets = data.datasetsOf(axisDependency: axisDependency);
     }
-    final dataSet = datasets.firstWhere((p) => p.dataPoints.length > 2,
-        orElse: () => datasets.first);
+    final dataSet = datasets.firstWhere(
+      (p) => p.dataPoints.length > 2,
+      orElse: () => datasets.first,
+    );
     if (dataSet.dataPoints.length < 2) {
       return [];
     }
@@ -53,7 +61,8 @@ class AxisLabeller {
       final labelSize = _textSize(_createPainter(longestLabel));
       final labelSizeWithSpacing =
           labelSize + max(spacing, (labelSize / 4).ceilToDouble());
-      final labelCount = axisStyle.labelCount ??
+      final labelCount =
+          axisStyle.labelCount ??
           min(axisStyle.maxLabels, length ~/ labelSizeWithSpacing);
       if (labelCount == 0) {
         _labelPoints = [];
@@ -64,16 +73,25 @@ class AxisLabeller {
         if (axisStyle.explicitTickValues != null) {
           for (final tickValue in axisStyle.explicitTickValues!) {
             if (tickValue < minX || tickValue > maxX) continue;
-            labelPoints.add(_createXaxisLabelPoint(
-                projection, DataPoint(x: tickValue, y: 0),
-                dataSet.axisDependency));
+            labelPoints.add(
+              _createXaxisLabelPoint(
+                projection,
+                DataPoint(x: tickValue, y: 0),
+                dataSet.axisDependency,
+              ),
+            );
           }
         } else if (axisStyle.labelOnDatapoints) {
           final interval = (dataSet.dataPoints.length / labelCount).ceil();
           dataSet.dataPoints.asMap().forEach((index, point) {
             if (index % interval == 0) {
-              labelPoints.add(_createXaxisLabelPoint(
-                  projection, point, dataSet.axisDependency));
+              labelPoints.add(
+                _createXaxisLabelPoint(
+                  projection,
+                  point,
+                  dataSet.axisDependency,
+                ),
+              );
             }
           });
         } else {
@@ -81,8 +99,13 @@ class AxisLabeller {
           final interval = (range / labelCount).round();
           if (interval > 0) {
             for (var labelX = minX; labelX <= maxX; labelX += interval) {
-              labelPoints.add(_createXaxisLabelPoint(projection,
-                  DataPoint(x: labelX, y: 0), dataSet.axisDependency));
+              labelPoints.add(
+                _createXaxisLabelPoint(
+                  projection,
+                  DataPoint(x: labelX, y: 0),
+                  dataSet.axisDependency,
+                ),
+              );
             }
           }
         }
@@ -96,31 +119,43 @@ class AxisLabeller {
           final labelPoints = <LabelPoint>[];
           for (final tickValue in axisStyle.explicitTickValues!) {
             if (tickValue < metrics.minY || tickValue > metrics.maxY) continue;
-            final text =
-                axisStyle.labelProvider(DataPoint(x: 0, y: tickValue));
+            final text = axisStyle.labelProvider(DataPoint(x: 0, y: tickValue));
             final painter = _createPainter(text);
             final center = projection.toPixel(
-                axisDependency: dataSet.axisDependency,
-                data: Offset(0, tickValue));
-            labelPoints.add(LabelPoint(text, painter.height, painter.width,
-                painter.height, center.dy));
+              axisDependency: dataSet.axisDependency,
+              data: Offset(0, tickValue),
+            );
+            labelPoints.add(
+              LabelPoint(
+                text,
+                painter.height,
+                painter.width,
+                painter.height,
+                center.dy,
+              ),
+            );
           }
           _labelPoints = labelPoints;
         } else {
-          final interval =
-              _applyIntervalConstraints(metrics.rangeY / labelCount);
+          final interval = _applyIntervalConstraints(
+            metrics.rangeY / labelCount,
+          );
           final labelPoints = <LabelPoint>[];
           if (interval > 0) {
             List<double> labelValues = [];
             if (metrics.minY < 0 && metrics.maxY > 0) {
-              for (var labelY = 0.0;
-                  labelY >= metrics.minY;
-                  labelY -= interval) {
+              for (
+                var labelY = 0.0;
+                labelY >= metrics.minY;
+                labelY -= interval
+              ) {
                 labelValues.insert(0, labelY);
               }
-              for (var labelY = interval;
-                  labelY <= metrics.maxY;
-                  labelY += interval) {
+              for (
+                var labelY = interval;
+                labelY <= metrics.maxY;
+                labelY += interval
+              ) {
                 labelValues.add(labelY);
               }
               if (axisStyle.skipFirstLabel &&
@@ -134,9 +169,11 @@ class AxisLabeller {
                 labelValues.removeLast();
               }
             } else {
-              for (var labelY = metrics.minY;
-                  labelY <= metrics.maxY;
-                  labelY += interval) {
+              for (
+                var labelY = metrics.minY;
+                labelY <= metrics.maxY;
+                labelY += interval
+              ) {
                 if ((axisStyle.skipFirstLabel && labelY == metrics.minY) ||
                     (axisStyle.skipLastLabel &&
                         (labelY + interval) > metrics.maxY)) {
@@ -146,15 +183,22 @@ class AxisLabeller {
               }
             }
             for (var labelY in labelValues) {
-              final text =
-                  axisStyle.labelProvider(DataPoint(x: 0, y: labelY));
+              final text = axisStyle.labelProvider(DataPoint(x: 0, y: labelY));
               final painter = _createPainter(text);
 
               final center = projection.toPixel(
-                  axisDependency: dataSet.axisDependency,
-                  data: Offset(0, labelY));
-              labelPoints.add(LabelPoint(text, painter.height, painter.width,
-                  painter.height, center.dy));
+                axisDependency: dataSet.axisDependency,
+                data: Offset(0, labelY),
+              );
+              labelPoints.add(
+                LabelPoint(
+                  text,
+                  painter.height,
+                  painter.width,
+                  painter.height,
+                  center.dy,
+                ),
+              );
             }
           }
           _labelPoints = labelPoints;
@@ -167,9 +211,9 @@ class AxisLabeller {
   String _longestLabel(List<DataPoint> points) => points.isEmpty
       ? ''
       : _takeSelection(points)
-          .map((p) => axisStyle.labelProvider(p))
-          .reduce((a, b) => a.length > b.length ? a : b)
-          .replaceAll(RegExp(r'[a-zA-Z0-9]'), 'E');
+            .map((p) => axisStyle.labelProvider(p))
+            .reduce((a, b) => a.length > b.length ? a : b)
+            .replaceAll(RegExp(r'[a-zA-Z0-9]'), 'E');
 
   Iterable<DataPoint> _takeSelection(List<DataPoint> points) {
     if (points.length < 10) {
@@ -188,14 +232,24 @@ class AxisLabeller {
       : painter.width + _textWidthCorrection;
 
   LabelPoint _createXaxisLabelPoint(
-      Projection projection, DataPoint point, YAxisDependency axisDependency) {
+    Projection projection,
+    DataPoint point,
+    YAxisDependency axisDependency,
+  ) {
     final text = axisStyle.labelProvider(point);
     final painter = _createPainter(text);
 
     final center = projection.toPixel(
-        axisDependency: axisDependency, data: Offset(point.x, 0));
-    return LabelPoint(text, painter.width + _textWidthCorrection,
-        painter.width + _textWidthCorrection, painter.height, center.dx);
+      axisDependency: axisDependency,
+      data: Offset(point.x, 0),
+    );
+    return LabelPoint(
+      text,
+      painter.width + _textWidthCorrection,
+      painter.width + _textWidthCorrection,
+      painter.height,
+      center.dx,
+    );
   }
 
   double _applyIntervalConstraints(double interval) {

@@ -12,9 +12,8 @@ class LineChartBandLabels extends StatelessWidget {
   final LineChartStyle style;
   final LineChartData data;
 
-  const LineChartBandLabels(
-      {Key? key, required this.style, required this.data})
-      : super(key: key);
+  const LineChartBandLabels({Key? key, required this.style, required this.data})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,14 +25,17 @@ class LineChartBandLabels extends StatelessWidget {
     if (!hasAnyLabel) {
       return const SizedBox.shrink();
     }
-    return LayoutBuilder(builder: (context, constraints) {
-      final size = Size(constraints.maxWidth, constraints.maxHeight);
-      return IgnorePointer(
-        child: CustomPaint(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = Size(constraints.maxWidth, constraints.maxHeight);
+        return IgnorePointer(
+          child: CustomPaint(
             size: size,
-            painter: _BandLabelsPainter(style: style, data: data)),
-      );
-    });
+            painter: _BandLabelsPainter(style: style, data: data),
+          ),
+        );
+      },
+    );
   }
 }
 
@@ -63,16 +65,22 @@ class _BandLabelsPainter extends CustomPainter {
 
       final top = projection
           .toPixel(
-              axisDependency: YAxisDependency.LEFT,
-              data: Offset(0, band.yMax))
+            axisDependency: YAxisDependency.LEFT,
+            data: Offset(0, band.yMax),
+          )
           .dy;
       final bottom = projection
           .toPixel(
-              axisDependency: YAxisDependency.LEFT,
-              data: Offset(0, band.yMin))
+            axisDependency: YAxisDependency.LEFT,
+            data: Offset(0, band.yMin),
+          )
           .dy;
-      final bandRect =
-          Rect.fromLTRB(0, top, size.width, bottom).intersect(Offset.zero & size);
+      final bandRect = Rect.fromLTRB(
+        0,
+        top,
+        size.width,
+        bottom,
+      ).intersect(Offset.zero & size);
       if (bandRect.isEmpty) continue;
 
       final resolvedStyle = band.textStyle ?? _fallbackTextStyleWithOpacity();
@@ -87,23 +95,31 @@ class _BandLabelsPainter extends CustomPainter {
       final centerY = bandRect.center.dy;
       final chipTop = centerY - (painter.height / 2) - _verticalPadding;
       final chipBottom = chipTop + painter.height + (2 * _verticalPadding);
-      final textLeft =
-          band.showLabelChip ? chipLeft + _horizontalPadding : chipLeft;
+      final textLeft = band.showLabelChip
+          ? chipLeft + _horizontalPadding
+          : chipLeft;
       final textTop = chipTop + _verticalPadding;
 
       if (band.showLabelChip) {
         // Lerp toward white keeps the chip recognizably tied to the band
         // without reading as a solid label plate.
-        final chipRect =
-            Rect.fromLTRB(chipLeft, chipTop, chipRight, chipBottom)
-                .intersect(Offset.zero & size);
+        final chipRect = Rect.fromLTRB(
+          chipLeft,
+          chipTop,
+          chipRight,
+          chipBottom,
+        ).intersect(Offset.zero & size);
         final chipPaint = Paint()
-          ..color = Color.lerp(band.color, const Color(0xFFFFFFFF), 0.7)!
-              .withValues(alpha: 0.6)
+          ..color = Color.lerp(
+            band.color,
+            const Color(0xFFFFFFFF),
+            0.7,
+          )!.withValues(alpha: 0.6)
           ..style = PaintingStyle.fill;
         canvas.drawRRect(
-            RRect.fromRectAndRadius(chipRect, Radius.circular(_cornerRadius)),
-            chipPaint);
+          RRect.fromRectAndRadius(chipRect, Radius.circular(_cornerRadius)),
+          chipPaint,
+        );
       }
 
       painter.paint(canvas, Offset(textLeft, textTop));
@@ -114,8 +130,7 @@ class _BandLabelsPainter extends CustomPainter {
   TextStyle? _fallbackTextStyleWithOpacity() {
     final base = _textStyle();
     if (base == null) return null;
-    return base.copyWith(
-        color: base.color?.withValues(alpha: _labelOpacity));
+    return base.copyWith(color: base.color?.withValues(alpha: _labelOpacity));
   }
 
   TextStyle? _textStyle() {
