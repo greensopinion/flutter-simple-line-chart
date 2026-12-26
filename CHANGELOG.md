@@ -1,3 +1,26 @@
+## 2.0.0
+
+* **BREAKING** require Flutter 3.50 and Dart 3.14
+* **BREAKING** `LineChartStyle.fromTheme` and the selection label background
+  read the theme from `package:material_ui` instead of
+  `package:flutter/material.dart`, which Flutter 3.50 deprecates. If your app
+  still uses `MaterialApp` from `package:flutter/material.dart`, the chart
+  ignores your app's theme and uses the default light theme. To migrate, do one
+  of the following:
+  * migrate your app to `material_ui`, as described in the
+    [Flutter migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)
+  * wrap the widget that calls `LineChartStyle.fromTheme` and builds the
+    `LineChart` in a `Theme` from `material_ui`:
+
+    ```dart
+    import 'package:material_ui/material_ui.dart' as material_ui;
+
+    material_ui.Theme(
+      data: material_ui.ThemeData.dark(),
+      child: MyChart(),
+    )
+    ```
+
 ## 1.6.2
 
 * add support for explicit label ticks on `AxisStyle.explicitTickValues`

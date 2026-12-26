@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:simple_line_chart/simple_line_chart.dart';
 import 'package:simple_line_chart/src/axis_labeller.dart';
@@ -18,16 +18,18 @@ void main() {
 
   /// Builds [LineChartData] spanning x: 0..10 and y: [minY]..[maxY].
   LineChartData _chartData({double minY = 0, double maxY = 300}) {
-    return LineChartData(datasets: [
-      Dataset(
-        label: 'test',
-        dataPoints: [
-          DataPoint(x: 0, y: minY),
-          DataPoint(x: 5, y: (minY + maxY) / 2),
-          DataPoint(x: 10, y: maxY),
-        ],
-      ),
-    ]);
+    return LineChartData(
+      datasets: [
+        Dataset(
+          label: 'test',
+          dataPoints: [
+            DataPoint(x: 0, y: minY),
+            DataPoint(x: 5, y: (minY + maxY) / 2),
+            DataPoint(x: 10, y: maxY),
+          ],
+        ),
+      ],
+    );
   }
 
   AxisStyle _baseAxisStyle({List<double>? explicitTickValues}) {

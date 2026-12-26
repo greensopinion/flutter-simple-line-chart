@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'axis_labeller.dart';
 import 'line_chart_data.dart';
@@ -13,14 +13,14 @@ class YAxis extends StatelessWidget {
   final YAxisSide side;
   final double labelOffset;
 
-  const YAxis(
-      {Key? key,
-      required this.style,
-      required this.labeller,
-      required this.labelOffset,
-      required this.side,
-      required this.data})
-      : super(key: key);
+  const YAxis({
+    Key? key,
+    required this.style,
+    required this.labeller,
+    required this.labelOffset,
+    required this.side,
+    required this.data,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,19 +29,24 @@ class YAxis extends StatelessWidget {
 
   Widget _createLabels(BuildContext context) {
     final labelPoints = labeller.labelPoints();
-    return LayoutBuilder(builder: (context, constraints) {
-      final width = constraints.maxWidth;
-      final children = labelPoints
-          .map((p) => Positioned(
-              child: Text(p.text, style: style.textStyle),
-              left: (side == YAxisSide.RIGHT) ? 0 : width - p.width,
-              top: p.offset + labelOffset))
-          .toList();
-      return Container(
-        width: constraints.maxWidth,
-        height: double.infinity,
-        child: Stack(clipBehavior: Clip.none, children: children),
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final children = labelPoints
+            .map(
+              (p) => Positioned(
+                child: Text(p.text, style: style.textStyle),
+                left: (side == YAxisSide.RIGHT) ? 0 : width - p.width,
+                top: p.offset + labelOffset,
+              ),
+            )
+            .toList();
+        return Container(
+          width: constraints.maxWidth,
+          height: double.infinity,
+          child: Stack(clipBehavior: Clip.none, children: children),
+        );
+      },
+    );
   }
 }
