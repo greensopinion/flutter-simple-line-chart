@@ -1,10 +1,10 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_line_chart/simple_line_chart.dart';
 
 class LineChartContent extends StatefulWidget {
-  const LineChartContent({Key? key}) : super(key: key);
+  const LineChartContent({super.key});
 
   @override
   State<StatefulWidget> createState() {
